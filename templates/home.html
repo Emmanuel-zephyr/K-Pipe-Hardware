@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - K & P iPE HARDWARE</title>
+    <link rel="stylesheet" href="../static/files/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../static/files/css/lightslider.css">
+    <link rel="stylesheet" href="../static/files/css/style.css">
+    <script src="../static/files/js/bootstrap.min.js"></script>
+    <script src="../static/files/js/jquery.js"></script>
+    <script src="../static/files/js/lightslider.js"></script>
+    <script src="../static/files/js/script.js"></script>
+    <style>
+        .product-box {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .product-box:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(37, 99, 235, 0.15);
+        }
+        .product-image-wrapper {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #f1f5f9;
+        }
+        .product-image-wrapper img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .product-box:hover .product-image-wrapper img {
+            transform: scale(1.03);
+        }
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border-radius: 8px;
+            z-index: 10;
+            cursor: pointer;
+        }
+        .product-box:hover .product-overlay {
+            opacity: 1;
+        }
+        .btn-buy-now {
+            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+            color: #ffffff !important;
+            padding: 10px 30px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+            border: none;
+            text-align: center;
+        }
+        .btn-buy-now:hover {
+            transform: scale(1.08);
+            color: #ffffff !important;
+            text-decoration: none;
+            box-shadow: 0 6px 25px rgba(37, 99, 235, 0.4);
+        }
+        .product-details {
+            padding: 10px 4px 4px 4px;
+            text-align: center;
+        }
+        .product-name {
+            font-weight: 600;
+            display: block;
+            font-size: 0.95rem;
+            color: #0f172a;
+            margin-bottom: 2px;
+        }
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: #f59e0b;
+            display: block;
+        }
+        .section-heading {
+            color: #0f172a;
+            font-weight: 900;
+            font-size: 1.8rem;
+            border-bottom: 4px solid #2563eb;
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+        .product-slider {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            gap: 16px !important;
+            padding: 0 !important;
+            list-style: none !important;
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+        }
+        .product-slider::-webkit-scrollbar {
+            height: 6px;
+        }
+        .product-slider::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        .product-slider::-webkit-scrollbar-thumb {
+            background: #2563eb;
+            border-radius: 10px;
+        }
+        .product-slider li {
+            min-width: 200px;
+            flex-shrink: 0;
+            list-style: none;
+        }
+        @media (max-width: 768px) {
+            .product-slider li {
+                min-width: 160px;
+            }
+            .product-image-wrapper img {
+                height: 150px;
+            }
+            .product-name {
+                font-size: 0.85rem;
+            }
+            .product-price {
+                font-size: 1rem;
+            }
+            .btn-buy-now {
+                padding: 6px 18px;
+                font-size: 0.8rem;
+            }
+            .section-heading {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid" style="padding-bottom: 10px;">
+        {% include 'navbar.html' %}
+        {% include 'carousel.html' %}
+
+        <div class="container" style="max-width: 1200px;">
+            <br><br>
+
+            <!-- Cement Section -->
+            <div class="page-section mb-4">
+                <h2 class="section-heading">Cement</h2>
+                <section class="slider-container">
+                    <ul class="product-slider">
+                        {% if Cement and Cement|length > 0 %}
+                            {% for product in Cement %}
+                            <li>
+                                <div class="product-box">
+                                    <div class="product-image-wrapper">
+                                        <img src="../static/images/{{ product.product_image_name }}" alt="{{ product.product_name }}" loading="lazy">
+                                        <div class="product-overlay">
+                                            <a href="/single_item/{{ product.product_id }}" class="btn-buy-now">Buy Now</a>
+                                        </div>
+                                    </div>
+                                    <div class="product-details">
+                                        <span class="product-name">{{ product.product_name }}</span>
+                                        <span class="product-price">KES {{ product.product_cost }}</span>
+                                    </div>
+                                </div>
+                            </li>
+                            {% endfor %}
+                        {% else %}
+                            <p class="text-muted">No Cement products available</p>
+                        {% endif %}
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Mesh Section -->
+            <div class="page-section mb-4">
+                <h2 class="section-heading">Mesh</h2>
+                <section class="slider-container">
+                    <ul class="product-slider">
+                        {% if Mesh and Mesh|length > 0 %}
+                            {% for product in Mesh %}
+                            <li>
+                                <div class="product-box">
+                                    <div class="product-image-wrapper">
+                                        <img src="../static/images/{{ product.product_image_name }}" alt="{{ product.product_name }}" loading="lazy">
+                                        <div class="product-overlay">
+                                            <a href="/single_item/{{ product.product_id }}" class="btn-buy-now">Buy Now</a>
+                                        </div>
+                                    </div>
+                                    <div class="product-details">
+                                        <span class="product-name">{{ product.product_name }}</span>
+                                        <span class="product-price">KES {{ product.product_cost }}</span>
+                                    </div>
+                                </div>
+                            </li>
+                            {% endfor %}
+                        {% else %}
+                            <p class="text-muted">No Mesh products available</p>
+                        {% endif %}
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Tiles Section -->
+            <div class="page-section mb-4">
+                <h2 class="section-heading">Tiles</h2>
+                <section class="slider-container">
+                    <ul class="product-slider">
+                        {% if Tiles and Tiles|length > 0 %}
+                            {% for product in Tiles %}
+                            <li>
+                                <div class="product-box">
+                                    <div class="product-image-wrapper">
+                                        <img src="../static/images/{{ product.product_image_name }}" alt="{{ product.product_name }}" loading="lazy">
+                                        <div class="product-overlay">
+                                            <a href="/single_item/{{ product.product_id }}" class="btn-buy-now">Buy Now</a>
+                                        </div>
+                                    </div>
+                                    <div class="product-details">
+                                        <span class="product-name">{{ product.product_name }}</span>
+                                        <span class="product-price">KES {{ product.product_cost }}</span>
+                                    </div>
+                                </div>
+                            </li>
+                            {% endfor %}
+                        {% else %}
+                            <p class="text-muted">No Tiles products available</p>
+                        {% endif %}
+                    </ul>
+                </section>
+            </div>
+
+            <!-- SteelBars Section -->
+            <div class="page-section mb-4">
+                <h2 class="section-heading">Steel Bars</h2>
+                <section class="slider-container">
+                    <ul class="product-slider">
+                        {% if SteelBars and SteelBars|length > 0 %}
+                            {% for product in SteelBars %}
+                            <li>
+                                <div class="product-box">
+                                    <div class="product-image-wrapper">
+                                        <img src="../static/images/{{ product.product_image_name }}" alt="{{ product.product_name }}" loading="lazy">
+                                        <div class="product-overlay">
+                                            <a href="/single_item/{{ product.product_id }}" class="btn-buy-now">Buy Now</a>
+                                        </div>
+                                    </div>
+                                    <div class="product-details">
+                                        <span class="product-name">{{ product.product_name }}</span>
+                                        <span class="product-price">KES {{ product.product_cost }}</span>
+                                    </div>
+                                </div>
+                            </li>
+                            {% endfor %}
+                        {% else %}
+                            <p class="text-muted">No Steel Bars products available</p>
+                        {% endif %}
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Bulbs Section -->
+            <div class="page-section mb-4">
+                <h2 class="section-heading">Bulbs</h2>
+                <section class="slider-container">
+                    <ul class="product-slider">
+                        {% if Bulbs and Bulbs|length > 0 %}
+                            {% for product in Bulbs %}
+                            <li>
+                                <div class="product-box">
+                                    <div class="product-image-wrapper">
+                                        <img src="../static/images/{{ product.product_image_name }}" alt="{{ product.product_name }}" loading="lazy">
+                                        <div class="product-overlay">
+                                            <a href="/single_item/{{ product.product_id }}" class="btn-buy-now">Buy Now</a>
+                                        </div>
+                                    </div>
+                                    <div class="product-details">
+                                        <span class="product-name">{{ product.product_name }}</span>
+                                        <span class="product-price">KES {{ product.product_cost }}</span>
+                                    </div>
+                                </div>
+                            </li>
+                            {% endfor %}
+                        {% else %}
+                            <p class="text-muted">No Bulbs products available</p>
+                        {% endif %}
+                    </ul>
+                </section>
+            </div>
+
+        </div>
+    </div>
+    {% include 'footer.html' %}
+</body>
+</html>

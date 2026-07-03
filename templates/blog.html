@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - K & P iPE HARDWARE</title>
+    <link rel="stylesheet" href="../static/files/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../static/files/css/lightslider.css">
+    <link rel="stylesheet" href="../static/files/css/style.css">
+    <script src="../static/files/js/bootstrap.min.js"></script>
+    <script src="../static/files/js/jquery.js"></script>
+    <script src="../static/files/js/lightslider.js"></script>
+    <script src="../static/files/js/script.js"></script>
+    <style>
+        .blog-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 16px;
+            overflow: hidden;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .blog-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(37,99,235,0.15);
+        }
+        .blog-card img {
+            height: 220px;
+            object-fit: cover;
+            width: 100%;
+        }
+        .blog-category {
+            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+            color: white;
+            padding: 4px 14px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-block;
+        }
+        .blog-date {
+            color: #6b7280;
+            font-size: 0.85rem;
+        }
+        .blog-title {
+            font-weight: 800;
+            color: #0f172a;
+            transition: color 0.3s ease;
+        }
+        .blog-title:hover {
+            color: #2563eb;
+        }
+        .read-more {
+            color: #2563eb;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .read-more:hover {
+            color: #0ea5e9;
+            padding-left: 8px;
+        }
+        .featured-post {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 16px;
+            padding: 30px;
+            color: white;
+        }
+        .featured-post .blog-title {
+            color: white;
+        }
+        .featured-post .blog-title:hover {
+            color: #60a5fa;
+        }
+        .featured-post .blog-date {
+            color: #94a3b8;
+        }
+        .tag-cloud a {
+            display: inline-block;
+            background: #f1f5f9;
+            padding: 6px 16px;
+            border-radius: 999px;
+            margin: 4px;
+            color: #0f172a;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .tag-cloud a:hover {
+            background: #2563eb;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        {% include 'navbar.html' %}
+
+        <!-- Page Header -->
+        <section class="row" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding: 40px 0; margin:0;">
+            <div class="col-12 text-center">
+                <h1 style="color: white; font-weight: 900; font-size: 3rem;">📝 Our Blog</h1>
+                <p style="color: #94a3b8; font-size: 1.2rem;">Latest news, tips, and insights from K & P iPE HARDWARE</p>
+            </div>
+        </section>
+
+        <div class="container" style="max-width: 1200px; padding: 40px 0;">
+
+            <!-- Search & Categories -->
+            <div class="row mb-4">
+                <div class="col-md-8">
+                    <div class="search-box">
+                        <input type="text" placeholder="🔍 Search articles..." class="form-control" style="border-radius: 999px; padding: 12px 20px;">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="tag-cloud">
+                        <a href="#">Cement</a>
+                        <a href="#">Steel</a>
+                        <a href="#">Tiles</a>
+                        <a href="#">Construction</a>
+                        <a href="#">Tips</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Post -->
+            <div class="featured-post mb-5">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <span class="blog-category">🔥 Featured</span>
+                        <h2 class="blog-title mt-3" style="font-size: 2rem;">Building the Future: A Guide to Modern Construction Materials</h2>
+                        <p style="color: #cbd5e1; margin: 16px 0;">Discover how choosing the right materials can transform your construction projects.</p>
+                        <div class="blog-date">📅 March 15, 2026 | <span style="color: #60a5fa;">5 min read</span></div>
+                        <a href="#" class="read-more" style="color: #60a5fa; display: inline-block; margin-top: 12px;">Read Full Article →</a>
+                    </div>
+                    <div class="col-md-4">
+                        <img src="../static/images/construction-featured.jpg" alt="Featured" style="width:100%; border-radius:12px; height:200px; object-fit:cover;" onerror="this.src='https://via.placeholder.com/400x200/2563eb/ffffff?text=Construction+Materials'">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Grid -->
+            <div class="row g-4">
+                <!-- Blog Post 1 -->
+                <div class="col-md-4">
+                    <div class="blog-card card">
+                        <img src="../static/images/cement-blog.jpg" alt="Cement Guide" onerror="this.src='https://via.placeholder.com/400x220/0ea5e9/ffffff?text=Cement'">
+                        <div class="card-body">
+                            <span class="blog-category">Cement</span>
+                            <h5 class="blog-title mt-2">Choosing the Right Cement for Your Project</h5>
+                            <p class="text-muted" style="font-size:0.9rem;">Learn about different types of cement and which one suits your needs.</p>
+                            <div class="blog-date">📅 March 12, 2026</div>
+                            <a href="#" class="read-more d-inline-block mt-2">Read More →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Post 2 -->
+                <div class="col-md-4">
+                    <div class="blog-card card">
+                        <img src="../static/images/steel-blog.jpg" alt="Steel Bars" onerror="this.src='https://via.placeholder.com/400x220/2563eb/ffffff?text=Steel+Bars'">
+                        <div class="card-body">
+                            <span class="blog-category">Steel</span>
+                            <h5 class="blog-title mt-2">Why Quality Steel Bars Matter in Construction</h5>
+                            <p class="text-muted" style="font-size:0.9rem;">Explore the importance of high-grade steel bars in building durable structures.</p>
+                            <div class="blog-date">📅 March 10, 2026</div>
+                            <a href="#" class="read-more d-inline-block mt-2">Read More →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog Post 3 -->
+                <div class="col-md-4">
+                    <div class="blog-card card">
+                        <img src="../static/images/tiles-blog.jpg" alt="Tiles" onerror="this.src='https://via.placeholder.com/400x220/0ea5e9/ffffff?text=Tiles'">
+                        <div class="card-body">
+                            <span class="blog-category">Tiles</span>
+                            <h5 class="blog-title mt-2">Latest Trends in Tile Design</h5>
+                            <p class="text-muted" style="font-size:0.9rem;">Discover the newest tile designs transforming interior spaces.</p>
+                            <div class="blog-date">📅 March 8, 2026</div>
+                            <a href="#" class="read-more d-inline-block mt-2">Read More →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="row mt-5">
+                <div class="col-12 d-flex justify-content-center">
+                    <nav>
+                        <ul class="pagination">
+                            <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+                            <li class="page-item active"><a class="page-link" href="#" style="background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%); border-color: #2563eb;">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+
+        </div>
+
+        {% include 'footer.html' %}
+    </div>
+</body>
+</html>

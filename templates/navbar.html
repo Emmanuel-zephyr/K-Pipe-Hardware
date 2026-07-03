@@ -1,0 +1,45 @@
+<section class="row">
+    <div class="col-md-12">
+        <nav class="navbar navbar-expand-md navbar-light py-3" style="background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);">
+            <div class="container-fluid px-3">
+                <a href="/" class="navbar-brand text-white fw-bold" style="letter-spacing: .5px;">
+                    K &nbsp; P<span style="color: #ff3b3b;"><i>I</i></span>PE &nbsp;HARDWARE
+                </a>
+
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav ms-md-4">
+                        <a href="/" class="nav-item nav-link text-white">Home</a>
+                        <a href="/blog" class="nav-item nav-link text-white">Blog</a>
+                        <a href="/about" class="nav-item nav-link text-white">About us</a>
+                    </div>
+                </div>
+
+                <div class="ms-auto d-flex align-items-center gap-3">
+                    {% if session['key'] %}
+                        <div class="text-white-50" style="font-size: .95rem;">
+                            Logged in: <span class="text-white fw-semibold">{{ session['key'] }}</span>
+                            {% if session['role'] == 'vendor' %}
+                                <span class="badge bg-warning text-dark ms-1">Vendor</span>
+                            {% else %}
+                                <span class="badge bg-info ms-1">Customer</span>
+                            {% endif %}
+                        </div>
+                        {% if session['role'] == 'vendor' %}
+                            <a href="/vendor/dashboard" class="btn btn-outline-light fw-bold" style="border-radius: 999px;">📊 Dashboard</a>
+                            <a href="/upload" class="btn btn-outline-light fw-bold" style="border-radius: 999px;">Add Product</a>
+                        {% endif %}
+                        <a href="/profile" class="btn btn-outline-light fw-bold" style="border-radius: 999px;">Profile</a>
+                        <a href="/logout" class="btn btn-light fw-bold" style="border-radius: 999px;">Log Out</a>
+                    {% else %}
+                        <a href="/signin" class="btn btn-light fw-bold" style="border-radius: 999px;">Sign In</a>
+                        <a href="/signup" class="btn btn-outline-light fw-bold" style="border-radius: 999px;">Sign Up</a>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+    </div>
+</section>

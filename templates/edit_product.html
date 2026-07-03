@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Product - K & P iPE HARDWARE</title>
+    <link rel="stylesheet" href="../static/files/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../static/files/css/lightslider.css">
+    <link rel="stylesheet" href="../static/files/css/style.css">
+    <script src="../static/files/js/bootstrap.min.js"></script>
+    <script src="../static/files/js/jquery.js"></script>
+    <script src="../static/files/js/lightslider.js"></script>
+    <script src="../static/files/js/script.js"></script>
+    <style>
+        .card {
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+        .current-image {
+            max-width: 200px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        {% include 'navbar.html' %}
+
+        <div class="container" style="max-width: 800px; padding: 30px 0;">
+            <div class="card p-4 p-md-5">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="fw-bold" style="color: #0f172a;">✏️ Edit Product</h3>
+                    <a href="/vendor/dashboard" class="btn btn-outline-secondary" style="border-radius: 999px;">← Back</a>
+                </div>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category if category != 'message' else 'info' }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                {% if error %}
+                    <div class="alert alert-danger">{{ error }}</div>
+                {% endif %}
+
+                <form action="/edit_product/{{ product.product_id }}" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Product name</label>
+                        <input type="text" name="product_name" class="form-control" value="{{ product.product_name }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Product description</label>
+                        <textarea name="product_desc" cols="30" rows="5" class="form-control" required>{{ product.product_desc }}</textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Cost (KES)</label>
+                                <input type="number" name="product_cost" class="form-control" value="{{ product.product_cost }}" step="0.01" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Stock quantity</label>
+                                <input type="number" name="stock_quantity" class="form-control" value="{{ product.stock_quantity|default(0) }}">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Product category</label>
+                        <select name="product_category" class="form-control" required>
+                            <option value="Cement" {% if product.product_category == 'Cement' %}selected{% endif %}>Cement</option>
+                            <option value="Mesh" {% if product.product_category == 'Mesh' %}selected{% endif %}>Mesh</option>
+                            <option value="Tiles" {% if product.product_category == 'Tiles' %}selected{% endif %}>Tiles</option>
+                            <option value="SteelBars" {% if product.product_category == 'SteelBars' %}selected{% endif %}>SteelBars</option>
+                            <option value="Bulbs" {% if product.product_category == 'Bulbs' %}selected{% endif %}>Bulbs</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Current image</label><br>
+                        {% if product.product_image_name %}
+                            <img src="../static/images/{{ product.product_image_name }}" alt="{{ product.product_name }}" class="current-image">
+                        {% else %}
+                            <p class="text-muted">No image</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Change image (optional)</label>
+                        <input type="file" name="product_image_name" class="form-control" accept="image/*">
+                        <small class="text-muted">Leave empty to keep current image</small>
+                    </div>
+
+                    <div class="d-flex gap-3">
+                        <button type="submit" class="btn" style="background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%); color: white; padding: 12px 30px; border-radius: 999px; font-weight: 700; border: none;">
+                            💾 Update Product
+                        </button>
+                        <a href="/vendor/dashboard" class="btn btn-outline-secondary" style="border-radius: 999px; padding: 12px 30px; font-weight: 700;">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        {% include 'footer.html' %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Product - K & P iPE HARDWARE</title>
+    <link rel="stylesheet" href="../static/files/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../static/files/css/lightslider.css">
+    <link rel="stylesheet" href="../static/files/css/style.css">
+    <script src="../static/files/js/bootstrap.min.js"></script>
+    <script src="../static/files/js/jquery.js"></script>
+    <script src="../static/files/js/lightslider.js"></script>
+    <script src="../static/files/js/script.js"></script>
+    <style>
+        .card {
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+        .drag-drop-area {
+            border: 3px dashed #e5e7eb;
+            border-radius: 16px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+        .drag-drop-area:hover {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+        .drag-drop-area.dragover {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        {% include 'navbar.html' %}
+
+        <section class="row">
+            <div class="col-md-8 mx-auto">
+                <div class="card shadow p-4 p-md-5 my-4">
+                    <div class="mb-4">
+                        <h2 class="fw-bold" style="color: #0f172a;">Vendor Dashboard</h2>
+                        <div class="text-muted">Add / upload products for your store</div>
+                    </div>
+
+                    <hr>
+
+                    {% if error %}
+                    <div class="alert alert-danger">{{ error }}</div>
+                    {% endif %}
+                    
+                    {% if message %}
+                    <div class="alert alert-success">{{ message }}</div>
+                    {% endif %}
+
+                    <form action="/upload" method="post" enctype="multipart/form-data">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Product name</label>
+                            <input type="text" name="product_name" class="form-control" placeholder="Enter product name" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Product description</label>
+                            <textarea name="product_desc" cols="30" rows="5" class="form-control" placeholder="Describe your product" required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Product cost (KES)</label>
+                            <input type="number" name="product_cost" class="form-control" placeholder="0.00" step="0.01" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Product category</label>
+                            <select name="product_category" class="form-control" required>
+                                <option value="">Select category</option>
+                                <option value="Cement">Cement</option>
+                                <option value="Mesh">Mesh</option>
+                                <option value="Tiles">Tiles</option>
+                                <option value="SteelBars">SteelBars</option>
+                                <option value="Bulbs">Bulbs</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Product image</label>
+                            <div class="drag-drop-area" id="dropArea">
+                                <div id="dropMessage">
+                                    <span style="font-size: 3rem;">📁</span>
+                                    <p class="mt-2">Drag & drop your image here or click to browse</p>
+                                    <small class="text-muted">Supported formats: PNG, JPG, JPEG, GIF, WEBP</small>
+                                </div>
+                                <input type="file" name="product_image_name" id="fileInput" class="d-none" accept="image/*" required>
+                            </div>
+                            <div id="fileInfo" class="mt-2" style="display: none;">
+                                <span id="fileName" class="text-success"></span>
+                                <button type="button" class="btn btn-sm btn-outline-danger ms-2" onclick="clearFile()">Remove</button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn w-100" style="background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%); color: white; padding: 12px; border-radius: 999px; font-weight: 700;">
+                            Add / Upload Product
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    {% include 'footer.html' %}
+
+    <script>
+        const dropArea = document.getElementById('dropArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileInfo = document.getElementById('fileInfo');
+        const fileName = document.getElementById('fileName');
+
+        dropArea.addEventListener('click', function() {
+            fileInput.click();
+        });
+
+        dropArea.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.classList.add('dragover');
+        });
+
+        dropArea.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            this.classList.remove('dragover');
+        });
+
+        dropArea.addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.classList.remove('dragover');
+            if (e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                updateFileInfo(fileInput.files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', function() {
+            if (this.files.length) {
+                updateFileInfo(this.files[0]);
+            }
+        });
+
+        function updateFileInfo(file) {
+            const validTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/gif', 'image/webp'];
+            if (!validTypes.includes(file.type)) {
+                alert('Please upload a valid image file');
+                fileInput.value = '';
+                fileInfo.style.display = 'none';
+                return;
+            }
+            fileName.textContent = file.name + ' (' + (file.size / 1024).toFixed(1) + ' KB)';
+            fileInfo.style.display = 'block';
+            document.getElementById('dropMessage').style.display = 'none';
+        }
+
+        function clearFile() {
+            fileInput.value = '';
+            fileInfo.style.display = 'none';
+            document.getElementById('dropMessage').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
